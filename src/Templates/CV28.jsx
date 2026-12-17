@@ -1,22 +1,56 @@
-import React from 'react'
-
+import React, { useRef } from 'react'
+import useCvData from '../Hooks/useCvData'
+import html2canvas from 'html2canvas-pro'
+import jsPDF from 'jspdf'
 function CV28() {
+  const data = useCvData()
+  const cvRef = useRef()
+
+  const downloadPDF = async () => {
+    const element = cvRef.current;
+  
+    const canvas = await html2canvas(element, {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: '#ffffff',
+    });
+  
+    const imgData = canvas.toDataURL('image/jpeg', 1);
+  
+    const pdf = new jsPDF({
+      orientation: 'portrait',
+      unit: 'mm',
+      format: 'a4',
+    });
+  
+    const pdfWidth = pdf.internal.pageSize.getWidth();
+    const pdfHeight = pdf.internal.pageSize.getHeight();
+  
+    const imgWidth = pdfWidth;
+    const imgHeight = (canvas.height * imgWidth) / canvas.width;
+  
+    pdf.addImage(imgData, 'JPEG', 0, 0, imgWidth, imgHeight);
+  
+    pdf.save('My_CV.pdf');
+  };
   return (
     <>
-       <div className="mx-auto my-4 min-h-[80vh] w-[calc(100%-1rem)] max-w-[794px] space-y-[clamp(20px,4vw,36px)] bg-[#0f172a] p-[clamp(20px,7vw,56px)] font-[poppins] text-[clamp(9px,1.2vw,13px)] leading-relaxed text-slate-200 shadow-[0_0_15px_rgba(0,0,0,0.35)] sm:w-[calc(100%-2rem)] sm:mt-8 lg:mt-20">
-      <header><h1 className="font-[poppins] text-[clamp(44px,9vw,76px)] leading-[1.05] font-bold text-[#5eead4]">Your<br />Name</h1><p className="mt-3 text-[clamp(10px,1.5vw,18px)]">Creative Designer · you@example.com</p><p className="break-all"><a className="underline underline-offset-2 transition-opacity hover:opacity-70" href="https://github.com/yourusername" target="_blank" rel="noreferrer">GitHub: github.com/yourusername</a></p><p className="break-all"><a className="underline underline-offset-2 transition-opacity hover:opacity-70" href="https://yourportfolio.com" target="_blank" rel="noreferrer">Portfolio: yourwebsite.com</a></p></header>
+       <div ref={cvRef} className="mx-auto my-4 min-h-[80vh] w-[calc(100%-1rem)] max-w-[794px] space-y-[clamp(20px,4vw,36px)] bg-[#0f172a] p-[clamp(20px,7vw,56px)] font-[poppins] text-[clamp(9px,1.2vw,13px)] leading-relaxed text-slate-200 shadow-[0_0_15px_rgba(0,0,0,0.35)] sm:w-[calc(100%-2rem)] sm:mt-8 lg:mt-20">
+      <header><h1 className="font-[poppins] text-[clamp(44px,9vw,76px)] leading-[1.05] font-bold text-[#5eead4]">{data.Name}</h1><p className="mt-3 text-[clamp(10px,1.5vw,18px)]">{data.Jobtitle} · {data.Email}</p><p className="break-all">{data.Github} <br />{data.Project}</p></header>
       <div className="grid grid-cols-1 gap-[clamp(16px,4vw,36px)] border-t-4 border-[#5eead4] pt-[clamp(18px,3vw,28px)] sm:grid-cols-2">
         <section className="space-y-[clamp(8px,1.5vw,16px)]"><h2 className="text-[clamp(12px,1.5vw,17px)] font-bold text-[#5eead4]">Experience</h2>
-          <div><b>Senior Designer</b><p>[Company] · 2024 – Present</p><p>Led visual direction for campaigns.</p></div>
-          <div><b>Graphic Designer</b><p>[Company] · 2022 – 2024</p><p>Produced brand, print and social assets.</p></div>
+          <div><b>{data.Job}</b><p>{data.Company} · {data.Period}</p><p>{data.Description}</p></div>
         </section>
         <div className="space-y-5">
-          <section><h2 className="text-[clamp(12px,1.5vw,17px)] font-bold text-[#5eead4]">About</h2><p>I make layouts that are bold and readable.</p></section>
-          <section><h2 className="text-[clamp(12px,1.5vw,17px)] font-bold text-[#5eead4]">Education</h2><p>BFA in Graphic Design<br />[University Name]</p></section>
-          <section><h2 className="text-[clamp(12px,1.5vw,17px)] font-bold text-[#5eead4]">Tools</h2><p>Illustrator, Photoshop, Figma</p></section>
+          <section><h2 className="text-[clamp(12px,1.5vw,17px)] font-bold text-[#5eead4]">About</h2><p>{data.Profile}</p></section>
+          <section><h2 className="text-[clamp(12px,1.5vw,17px)] font-bold text-[#5eead4]">Education</h2><p>{data.Degree}<br />{data.School}</p></section>
+          <section><h2 className="text-[clamp(12px,1.5vw,17px)] font-bold text-[#5eead4]">Tools</h2><p>{data.Skills}</p></section>
         </div>
       </div>
     </div>
+    <div className='py-2 px-7.5 bg-blue-500 text-white fixed top-5 right-10 rounded-lg' onClick={downloadPDF}>
+        <button>Download as PDF</button>
+      </div>
     </>
   )
 }

@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import CV1 from './Templates/CV1'
 import './index.css'
+import CV1 from './Templates/CV1'
 import CV2 from './Templates/CV2'
 import CV3 from './Templates/CV3'
 import CV4 from './Templates/CV4'
@@ -40,53 +40,83 @@ import CV37 from './Templates/CV37'
 import CV38 from './Templates/CV38'
 import CV39 from './Templates/CV39'
 import CV40 from './Templates/CV40'
+import Form from './Pages/Form'
+import {
+  createRoutesFromElements,
+  createBrowserRouter,
+  Route,
+  RouterProvider,
+} from "react-router-dom";
+import Preview from './Pages/Preview'
+import Templetes from './Pages/Templetes'
+
 
 
 
 function App() {
+
+  const router = createBrowserRouter(
+    createRoutesFromElements(
+      <Route>
+        <Route path="/" element={<Form />} ></Route>
+        <Route path="/preview" element={<Preview />} ></Route>
+        <Route path="/templetes" element={<Templetes />} ></Route>
+        <Route path="/cv1" element={<CV1 />} ></Route>
+        <Route path="/cv2" element={<CV2 />} ></Route>
+        <Route path="/cv3" element={<CV3 />} ></Route>
+        <Route path="/cv4" element={<CV4 />} ></Route>
+        <Route path="/cv5" element={<CV5 />} ></Route>
+        <Route path="/cv6" element={<CV6 />} ></Route>
+        <Route path="/cv7" element={<CV7 />} ></Route>
+        <Route path="/cv8" element={<CV8 />} ></Route>
+        <Route path="/cv9" element={<CV9 />} ></Route>
+        <Route path="/cv10" element={<CV10 />} ></Route>
+        <Route path="/cv11" element={<CV11 />} ></Route>
+        <Route path="/cv12" element={<CV12 />} ></Route>
+        <Route path="/cv13" element={<CV13 />} ></Route>
+        <Route path="/cv14" element={<CV14 />} ></Route>
+        <Route path="/cv15" element={<CV15 />} ></Route>
+        <Route path="/cv16" element={<CV16 />} ></Route>
+        <Route path="/cv17" element={<CV17 />} ></Route>
+        <Route path="/cv18" element={<CV18 />} ></Route>
+        <Route path="/cv19" element={<CV19 />} ></Route>
+        <Route path="/cv20" element={<CV20 />} ></Route>
+        <Route path="/cv21" element={<CV21 />} ></Route>
+        <Route path="/cv22" element={<CV22 />} ></Route>
+        <Route path="/cv23" element={<CV23 />} ></Route>
+        <Route path="/cv24" element={<CV24 />} ></Route>
+        <Route path="/cv25" element={<CV25 />} ></Route>
+        <Route path="/cv26" element={<CV26 />} ></Route>
+        <Route path="/cv27" element={<CV27 />} ></Route>
+        <Route path="/cv28" element={<CV28 />} ></Route>
+        <Route path="/cv29" element={<CV29 />} ></Route>
+        <Route path="/cv30" element={<CV30 />} ></Route>
+        <Route path="/cv31" element={<CV31 />} ></Route>
+        <Route path="/cv32" element={<CV32 />} ></Route>
+        <Route path="/cv33" element={<CV33 />} ></Route>
+        <Route path="/cv34" element={<CV34 />} ></Route>
+        <Route path="/cv35" element={<CV35 />} ></Route>
+        <Route path="/cv36" element={<CV36 />} ></Route>
+        <Route path="/cv37" element={<CV37 />} ></Route>
+        <Route path="/cv38" element={<CV38 />} ></Route>
+        <Route path="/cv39" element={<CV39 />} ></Route>
+        <Route path="/cv40" element={<CV40 />} ></Route>
+      </Route>
+    )
+  );
+
+
+
+
+
+
+
+
   return (
     <>
 
-      <CV1 />
-      <CV2 />
-      <CV3 />
-      <CV4 />
-      <CV5 />
-      <CV6 />
-      <CV7/>
-      <CV8 />
-      <CV9 />
-      <CV10/>
-      <CV11/>
-      <CV12/>
-      <CV13/>
-      <CV14/>
-      <CV15/>
-      <CV16/>
-      <CV17/>
-      <CV18/>
-      <CV19/>
-      <CV20/>
-      <CV21 />
-      <CV22 />
-      <CV23 />
-      <CV24 />
-      <CV25 />
-      <CV26 />
-      <CV27 />
-      <CV28 />
-      <CV29 />
-      <CV30 />
-      <CV31 />
-      <CV32 />
-      <CV33 />
-      <CV34 />
-      <CV35 />
-      <CV36 />
-      <CV37 />
-      <CV38 />
-      <CV39 />
-      <CV40 />
+  
+      <RouterProvider router={router}/>
   </>
   )
 }

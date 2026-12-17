@@ -1,1 +1,6 @@
 @import "tailwindcss";
+
+.fixed.top-5.right-10 {
+  top: auto !important;
+  bottom: 1.25rem !important;
+}
