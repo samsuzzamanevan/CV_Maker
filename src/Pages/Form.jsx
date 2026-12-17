@@ -5,7 +5,7 @@ import { CircularProgress } from 'react-loader-spinner'
 function Form() {
     let [isShow, setIsShow] = useState('false')
 
-    let data = JSON.parse(localStorage.getItem("info"))
+    let data = JSON.parse(localStorage.getItem("info")) || {}
     console.log(data)
 
     let [name, setName] = useState(data.Name)

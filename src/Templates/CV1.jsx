@@ -5,6 +5,7 @@ import jsPDF from 'jspdf'
 
 function CV1() {
   const data = useCvData()
+
   const cvRef = useRef()
 
   const downloadPDF = async () => {
