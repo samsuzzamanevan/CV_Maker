@@ -147,6 +147,9 @@ function Form() {
                             <input type="radio" name="radio" id="fresher" onChange={(e) => {
                                 setIsShow(e.target.value)
                                 setJob("I am Fresher")
+                                setCompany('')
+                                setPeriod('')
+                                setDescription('')
                             }} value={'false'} />
                             <label htmlFor="fresher">I am a Fresher.</label>
                         </div>
